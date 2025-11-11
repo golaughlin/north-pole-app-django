@@ -3,30 +3,31 @@
   {{ child.first_name }} {{ child.last_name }}
 {% endblock title %}
 {% block content %}
-  <h1>{{ child.first_name }} {{ child.last_name }}</h1>
-  <dl>
-    <div>
-      <dt>Date of Birth:</dt>
-      <dd>
+  <h1 class="text-4xl font-bold mb-4">{{ child.first_name }} {{ child.last_name }}</h1>
+  <dl class="flex items-stretch justify-start gap-4 mb-8">
+    <div class="min-w-36 flex flex-col items-start justify-stretch p-2 bg-white border border-slate-400 rounded-sm shadow-sm">
+      <dt class="text-slate-700">Date of Birth</dt>
+      <dd class="text-lg text-black font-medium">
         {{ child.date_of_birth }}
       </dd>
     </div>
-    <div>
-      <dt>Hometown</dt>
-      <dd>
+    <div class="min-w-36 flex flex-col items-start justify-stretch p-2 bg-white border border-slate-400 rounded-sm shadow-sm">
+      <dt class="text-slate-700">Hometown</dt>
+      <dd class="text-lg text-black font-medium">
         {{ child.hometown }}
       </dd>
     </div>
-    <div>
-      <dt>Is Nice?</dt>
-      <dd>
+    <div class="min-w-36 flex flex-col items-start justify-stretch p-2 bg-white border border-slate-400 rounded-sm shadow-sm">
+      <dt class="text-slate-700">Naughty or Nice?</dt>
+      <dd class="text-lg font-medium">
         {% if child.is_nice %}
-          <span style="color: green">Yes</span>
+          <span class="text-green-700">Nice</span>
         {% else %}
-          <span style="color: red">No</span>
+          <span class="text-red-500">Naughty</span>
         {% endif %}
       </dd>
     </div>
   </dl>
-  <a href="{% url 'children:index' %}">Return to Children List</a>
+  <a class="cursor-pointer inine-block px-4 py-2 bg-linear-to-b from-white to-slate-100 border border-slate-400 rounded-sm shadow-2xs text-slate-900 text-center font-medium active:bg-none active:bg-slate-100 active:shadow-inner"
+     href="{% url 'children:index' %}">Return to Children List</a>
 {% endblock content %}

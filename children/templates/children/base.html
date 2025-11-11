@@ -1,3 +1,5 @@
+{% load tailwind_tags %}
+{% tailwind_css %}
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -10,17 +12,25 @@
       {% endblock title %}
     | Naughty and Nice List</title>
   </head>
-  <body>
-    <header>
-      <div>
-        <span>Naughty and Nice List</span>
+  <body class="bg-slate-50">
+    <header class="bg-linear-to-b from-red-700 to-red-800 flex items-center justify-start gap-8 p-4 border-b border-b-red-900">
+      <div class="flex items-center justify-start">
+        <span class="text-white text-lg font-semibold">Naughty and Nice List</span>
       </div>
       <nav>
-        <a href="{% url 'children:index' %}">Children List</a>
-        <a href="{% url 'children:status' %}">Status Log</a>
+        <ul class="list-none flex items-center justify-center gap-4">
+          <li>
+            <a class="text-white font-medium hover:underline"
+               href="{% url 'children:index' %}">Children List</a>
+          </li>
+          <li>
+            <a class="text-white font-medium hover:underline"
+               href="{% url 'children:status' %}">Status Log</a>
+          </li>
+        </ul>
       </nav>
     </header>
-    <main>
+    <main class="p-4">
       {% block content %}
       {% endblock content %}
     </main>

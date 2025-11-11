@@ -8,7 +8,7 @@ class Child(models.Model):
     is_nice = models.BooleanField()
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    
+
     def __str__(self):
         return f"{self.last_name}, {self.first_name}"
 

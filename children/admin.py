@@ -8,5 +8,6 @@ class ChildAdmin(admin.ModelAdmin):
 class StatusAdmin(admin.ModelAdmin):
     list_display = ['changed_at', 'child', 'previous_status', 'new_status']
 
+
 admin.site.register(Child, ChildAdmin)
 admin.site.register(Status, StatusAdmin)

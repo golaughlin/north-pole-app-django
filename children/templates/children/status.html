@@ -3,49 +3,47 @@
   Status Log
 {% endblock title %}
 {% block content %}
-  <h1>Status Log</h1>
+  <h1 class="text-4xl font-bold mb-4">Status Log</h1>
   {% if status_log %}
-    <table border="1">
-      <thead>
-        <tr>
-          <th>Date & Time</th>
-          <th>Child</th>
-          <th>Previous Status</th>
-          <th>New Status</th>
-          <th>Reason</th>
-          <th>Changed By</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for status in status_log %}
-          <tr>
-            <td>{{ status.changed_at }}</td>
-            <td>{{ status.child }}</td>
-            <td>
-              {% if status.previous_status %}
-                <span style="color:green">Nice</span>
-              {% else %}
-                <span style="color:red">Naughty</span>
-              {% endif %}
-            </td>
-            <td>
-              {% if status.new_status %}
-                <span style="color:green">Nice</span>
-              {% else %}
-                <span style="color:red">Naughty</span>
-              {% endif %}
-            </td>
-            <td>
-              {{ status.reason }}
-            </td>
-            <td>
-              {{ status.changed_by }}
-            </td>
+    <div class="relative overflow-x-auto rounded-sm shadow-sm border border-slate-400">
+      <table class="w-full bg-white">
+        <thead class="border-b border-b-slate-500">
+          <tr class="text-left text-xs text-slate-700 font-semibold uppercase">
+            <th scope="col" class="px-6 py-3">Date & Time</th>
+            <th scope="col" class="px-6 py-3">Child</th>
+            <th scope="col" class="px-6 py-3">Previous Status</th>
+            <th scope="col" class="px-6 py-3">New Status</th>
+            <th scope="col" class="px-6 py-3">Reason</th>
+            <th scope="col" class="px-6 py-3">Changed By</th>
           </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {% for status in status_log %}
+            <tr class="text-left text-black border-b border-b-slate-300 last:border-none">
+              <td class="px-6 py-3">{{ status.changed_at }}</td>
+              <td class="px-6 py-3">{{ status.child }}</td>
+              <td class="px-6 py-3">
+                {% if status.previous_status %}
+                  <span class="text-green-700">Nice</span>
+                {% else %}
+                  <span class="text-red-500">Naughty</span>
+                {% endif %}
+              </td>
+              <td class="px-6 py-3">
+                {% if status.new_status %}
+                  <span class="text-green-700">Nice</span>
+                {% else %}
+                  <span class="text-red-500">Naughty</span>
+                {% endif %}
+              </td>
+              <td class="px-6 py-3">{{ status.reason }}</td>
+              <td class="px-6 py-3">{{ status.changed_by }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   {% else %}
-    <p>Could not find Status Log</p>
+    <p class="text-red-600 text-lg font-bold">Could not find Status Log</p>
   {% endif %}
 {% endblock content %}

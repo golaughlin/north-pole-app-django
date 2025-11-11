@@ -1,0 +1,51 @@
+{% extends "./base.html" %}
+{% block title %}
+  Status Log
+{% endblock title %}
+{% block content %}
+  <h1>Status Log</h1>
+  {% if status_log %}
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Date & Time</th>
+          <th>Child</th>
+          <th>Previous Status</th>
+          <th>New Status</th>
+          <th>Reason</th>
+          <th>Changed By</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for status in status_log %}
+          <tr>
+            <td>{{ status.changed_at }}</td>
+            <td>{{ status.child }}</td>
+            <td>
+              {% if status.previous_status %}
+                <span style="color:green">Nice</span>
+              {% else %}
+                <span style="color:red">Naughty</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if status.new_status %}
+                <span style="color:green">Nice</span>
+              {% else %}
+                <span style="color:red">Naughty</span>
+              {% endif %}
+            </td>
+            <td>
+              {{ status.reason }}
+            </td>
+            <td>
+              {{ status.changed_by }}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Could not find Status Log</p>
+  {% endif %}
+{% endblock content %}

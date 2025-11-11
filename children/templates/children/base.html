@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Santa's Naughty and Nice List">
+    <meta name="keywords" content="north pole, children, naughty, nice">
+    <title>
+      {% block title %}
+      {% endblock title %}
+    | Naughty and Nice List</title>
+  </head>
+  <body>
+    <header>
+      <div>
+        <span>Naughty and Nice List</span>
+      </div>
+      <nav>
+        <a href="{% url 'children:index' %}">Children List</a>
+        <a href="{% url 'children:status' %}">Status Log</a>
+      </nav>
+    </header>
+    <main>
+      {% block content %}
+      {% endblock content %}
+    </main>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+{% extends "./base.html" %}
+{% block title %}
+  {{ child.first_name }} {{ child.last_name }}
+{% endblock title %}
+{% block content %}
+  <h1>{{ child.first_name }} {{ child.last_name }}</h1>
+  <dl>
+    <div>
+      <dt>Date of Birth:</dt>
+      <dd>
+        {{ child.date_of_birth }}
+      </dd>
+    </div>
+    <div>
+      <dt>Hometown</dt>
+      <dd>
+        {{ child.hometown }}
+      </dd>
+    </div>
+    <div>
+      <dt>Is Nice?</dt>
+      <dd>
+        {% if child.is_nice %}
+          <span style="color: green">Yes</span>
+        {% else %}
+          <span style="color: red">No</span>
+        {% endif %}
+      </dd>
+    </div>
+  </dl>
+  <a href="{% url 'children:index' %}">Return to Children List</a>
+{% endblock content %}

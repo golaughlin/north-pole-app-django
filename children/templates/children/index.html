@@ -1,0 +1,18 @@
+{% extends "./base.html" %}
+{% block title %}
+  Children List
+{% endblock title %}
+{% block content %}
+  <h1>Children List</h1>
+  {% if children_list %}
+    <ul>
+      {% for child in children_list %}
+        <li>
+          <a href="{% url 'children:child' child.id %}">{{ child.first_name }} {{ child.last_name }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No children are available</p>
+  {% endif %}
+{% endblock content %}
